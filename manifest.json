@@ -3,7 +3,7 @@
   "name": "Marée basse",
   "short_name": "Marée basse",
   "description": "Un jeu d'aventure à l'ancienne : la mer s'est retirée et ne revient pas. Trois cloches, trois gardiens, et une jeune fille bien décidée.",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",

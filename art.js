@@ -184,7 +184,7 @@
   let tmpC = null;
   function immerge(p, W, h, k, s, t, dessine) {
     if (!tmpC) tmpC = mk(560, 180); const g = tmpC.getContext('2d'); g.clearRect(0, 0, 560, 180); dessine(pen(g));
-    if (k > 0) { const y = Math.round(134 - h * k); g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = 0.72; g.fillStyle = s.f.nuit || s.f.conge ? '#3458a4' : '#46c0c4'; g.fillRect(0, y, W, 134 - y + 6); g.globalAlpha = 1; g.fillStyle = '#e4fff8'; for (let i = 0; i < W; i += 7) if (Math.sin(t / 420 + i * 0.9) > -0.2) g.fillRect(i, y, 5, 1); g.restore(); }
+    if (k > 0) { const y = Math.round(134 - h * k); g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = 0.72; g.fillStyle = s.f.nuit || s.f.conge ? '#3458a4' : '#46c0c4'; g.fillRect(0, y, W, 134 - y + 6); g.globalAlpha = 1; g.fillStyle = '#e4fff8'; for (let i = 0; i < W; i += 7) if (Math.sin(t / 420 + i * 0.13) > -0.5) g.fillRect(i, y, 5, 1); g.restore(); }
     p.ctx.drawImage(tmpC, 0, 0);
   }
   // Colonne d'eau vue par la tranche : elle monte.
@@ -302,7 +302,7 @@
         if (s.f.attachees) { for (const x of [188, 268]) p.line(x - 16, 94, x + 12, 92, '#f4e4b8', 3).e(x, 93, 4, 3, '#f4e4b8').line(x, 95, x - 3, 103, '#e0c890', 2); }
         colonne(p, 96, 268, 40, k, t); if (k > 0.5) for (let i = 0; i < 5; i++) { const d = i % 2 ? 1 : -1, x = 110 + ((t / (40 + i * 7) * d + i * 70) % 240 + 240) % 240, y = 62 + i * 13; p.e(x, y, 5, 3, ['#ffb84a', '#f0705a', '#8ae4f0'][i % 3]).poly([x - 5 * d, y, x - 10 * d, y - 3, x - 10 * d, y + 3], ['#e0902a', '#c84a3a', '#5ac0d0'][i % 3]).r(x + 2 * d, y - 1, 1, 1, INK); }
       },
-      sol(p, s) { const W = 460, R = rnd(33); p.poly([0, 134, 0, 20, 70, 26, 110, 44, 130, 134], '#4a7a72').poly([460, 134, 460, 16, 380, 24, 336, 46, 318, 134], '#4a7a72').poly([0, 134, 0, 40, 60, 44, 96, 134], '#3a625e').poly([460, 134, 460, 40, 410, 44, 366, 134], '#3a625e');  for (let i = 0; i < 60; i++) { const l = R() < 0.5, x = l ? R() * 84 : 366 + R() * 84; p.r(x, 44 + R() * 88, 4 + R() * 12, 1, R() < 0.5 ? '#2f5654' : '#6a9a88'); } for (let x = 0; x < 120; x += 8) p.e(x, 24 + x * 0.12, 7, 4, x % 16 ? '#8cc46a' : '#74b058'); for (let x = 340; x < W; x += 8) p.e(x, 34 - (x - 340) * 0.13, 7, 4, x % 16 ? '#8cc46a' : '#74b058');
+      sol(p, s) { const W = 460, R = rnd(33); p.poly([0, 134, 0, 20, 70, 26, 110, 44, 130, 134], '#4a7a72').poly([460, 134, 460, 16, 380, 24, 336, 46, 318, 134], '#4a7a72').poly([0, 134, 0, 40, 60, 44, 96, 134], '#3a625e').poly([460, 134, 460, 40, 410, 44, 366, 134], '#3a625e');  for (let i = 0; i < 60; i++) { const l = R() < 0.5, x = l ? R() * 84 : 366 + R() * 84; p.r(x, 44 + R() * 88, 4 + R() * 12, 1, R() < 0.5 ? '#2f5654' : '#6a9a88'); } for (let x = 0; x < 120; x += 8) p.e(x, 24 + x * 0.12, 7, 4, x % 16 ? '#8cc46a' : '#74b058'); for (let x = 340; x < W; x += 8) p.e(x, 34 - (x - 340) * 0.13, 7, 4, Math.floor(x / 8) % 2 ? '#8cc46a' : '#74b058');
         p.e(98, 131, 34, 6, '#e4bc7c').e(94, 129, 24, 3, '#f0d498'); if (s.f.gotCoquille) p.e(98, 130, 12, 3, '#a8784a').e(98, 131, 8, 2, '#7a5030'); else p.r(97, 126, 1, 1, '#fff').r(100, 124, 2, 2, '#e4fff8').r(96, 128, 5, 1, '#b8844c');
         sol(p, 460, s, 'roche'); for (const x of [20, 170, 300, 410]) herbe(p, x, 141, '#5aa844', '#2c6a34'); panneau(p, 442, 136); },
     },
@@ -333,15 +333,19 @@
         for (let x = 0; x < 212; x += 7) p.e(x, 20 + Math.max(0, x - 110) * 0.34 - Math.sin(x / 40) * 4, 8, 5, x % 2 ? '#8cc46a' : '#74b058'); for (let x = 222; x < 334; x += 7) p.e(x, 59, 7, 4, x % 2 ? '#8cc46a' : '#74b058'); for (let x = 412; x < W; x += 7) p.e(x, Math.max(1, 14 - (x - 412) * 0.4), 7, 5, x % 2 ? '#8cc46a' : '#74b058');
         for (const [x, y] of [[62, 50], [96, 44], [78, 74], [112, 70]]) { p.e(x, y + 6, 13, 6, '#6a4a3a').e(x, y + 9, 13, 3, '#b8905a').e(x - 3, y + 3, 5, 6, '#22283c').e(x - 1, y + 5, 3, 4, '#fff').r(x + 1, y + 1, 5, 3, '#f07a2a').r(x - 2, y, 1, 2, '#fff'); p.r(x + 7, y - 2, 7, 5, '#fff4e0').r(x + 9, y - 1, 2, 3, INK); }
         p.r(118, 78, 48, 56, '#8a5a34').r(121, 84, 42, 36, '#4a3024').poly([114, 80, 142, 68, 170, 80], '#2f6a9a').poly([114, 80, 142, 68, 138, 80], '#24507a').r(118, 116, 48, 5, '#c8945a').r(122, 122, 40, 11, '#fff4e0'); label(p, s.f.gotPlume ? 'OUVERT' : 'FERME', s.f.gotPlume ? 130 : 132, 125, s.f.gotPlume ? '#3a8a4a' : '#c8402c');
-        p.e(277, 108, 44, 38, c[2]).e(277, 110, 39, 34, '#2a2444').r(238, 126, 78, 8, '#2a2444').e(262, 100, 14, 10, '#3a3258');
+        p.e(277, 108, 44, 38, c[2]).r(233, 108, 88, 26, c[2]).e(277, 110, 39, 34, '#2a2444').r(238, 110, 78, 24, '#2a2444').e(262, 100, 14, 10, '#3a3258');
         if (s.f.escalier) { for (let i = 0; i < 12; i++) { const y = 128 - i * 11, x = 424 + (i % 2) * 6 + i * 2.6; p.r(x, y, 34, 4, '#fbfdff').r(x, y + 4, 34, 2, '#a8c4e8').r(x + 4, y - 2, 6, 1, '#fff'); } } else for (let i = 0; i < 9; i++) p.r(430 + (i * 23) % 50, 20 + i * 12, 3, 1, '#fff');
       },
       objets(p, s, k, t) {
-        if (k > 0) { p.a(0.75 * k, () => p.r(238, 134 - 34 * k, 78, 34 * k, '#1c5ac0')); p.glow(277, 118, 40 * k, '#0c2a5a', 0.35); for (let i = 0; i < 40; i++) { const x = 240 + (i * 29 + Math.sin(t / 800 + i) * 4) % 74, y = 132 - (i * 17) % Math.max(1, Math.round(32 * k)); if (Math.sin(t / 260 + i * 1.7) > -0.2) p.r(x, y, i % 5 ? 1 : 2, i % 5 ? 1 : 2, i % 3 ? '#8af4ff' : '#fff'); } }
-        immerge(p, 500, 26, k, s, t, (p) => {
+        if (k > 0) { // l'eau brillante ne sort jamais du contour de la grotte
+          const g = p.ctx, haut = Math.round(134 - 34 * k); g.save(); g.beginPath(); for (let y = 76; y < 134; y++) { const w = y < 110 ? Math.floor(39 * Math.sqrt(1 - ((y - 110) / 34) ** 2)) : 39; g.rect(277 - w, y, w * 2, 1); } g.clip();
+          p.a(0.75 * k, () => p.r(238, haut, 78, 134 - haut, '#1c5ac0')); p.glow(277, 118, 40 * k, '#0c2a5a', 0.35); for (let i = 0; i < 40; i++) { const x = 240 + (i * 29 + Math.sin(t / 800 + i) * 4) % 74, y = 132 - (i * 17) % Math.max(1, Math.round(32 * k)); if (Math.sin(t / 260 + i * 1.7) > -0.2) p.r(x, y, i % 5 ? 1 : 2, i % 5 ? 1 : 2, i % 3 ? '#8af4ff' : '#fff'); }
+          for (let x = 238; x < 316; x += 7) if (Math.sin(t / 420 + x * 0.13) > -0.2) p.r(x, haut, 5, 1, '#bff6ff'); g.restore();
+        }
+        if (k < 1) p.a(1 - k, () => immerge(p, 500, 26, k, s, t, (p) => {
           p.e(367, 126, 32, 9, '#b8a4a0').e(367, 125, 28, 6, '#7ccad4').r(350, 122, 14, 1, '#d8f4f0'); rocher(p, 340, 132, 16, 10); rocher(p, 386, 133, 14, 9);
           if (!s.f.gotEtoile) { p.e(374, 122, 6, 4, '#9a8ea4').e(373, 121, 4, 2, '#c4b8c8'); etoiler(p, 368, 120, 9, '#ff8ab0', '#ffc0d4'); p.r(365, 118, 2, 2, INK).r(370, 118, 2, 2, INK).r(367, 121, 3, 1, '#a83a5a'); }
-        });
+        }));
       },
       sol(p, s) { sol(p, 500, s, 'pre'); panneau(p, 14, 136); herbe(p, 228, 141, '#8cc46a', '#5a9a4a'); herbe(p, 330, 142, '#b8e07a', '#74b058'); for (const [x, c] of [[60, '#f4a8c8'], [70, '#f4a8c8'], [196, '#ffe07a'], [404, '#f4a8c8']]) p.r(x, 136, 1, 5, '#5a9a4a').e(x, 135, 2, 2, c); },
       anim(p, s, k, t) { mouette(p, ((t / 40) % 620) - 60, 16, t); if (s.f.escalier) for (let i = 0; i < 14; i++) if (Math.sin(t / 240 + i * 2) > 0.5) p.r(426 + (i * 31) % 66, 8 + (i * 37) % 122, 2, 2, '#fff'); },

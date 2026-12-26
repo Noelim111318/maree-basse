@@ -3,7 +3,7 @@
  */
 (function () {
   'use strict';
-  var APP_VERSION = 'v1.0.0';
+  var APP_VERSION = 'v1.0.1';
   const E = window.AppEngine, D = window.APP_DATA, Art = window.Art, Son = window.Son, A = window.Aventure.create(D);
   const $ = (id) => document.getElementById(id);
 
