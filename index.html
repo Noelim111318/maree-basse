@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Marée basse</title>
+  <meta name="description" content="Un jeu d'aventure à l'ancienne : la mer s'est retirée et ne revient pas. Trois cloches, trois gardiens, et une jeune fille bien décidée.">
+  <meta name="app-version" content="v1.0.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f4a5a">
+  <meta name="theme-color" content="#0f4a5a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Marée basse">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="burst-container" id="burst"></div>
+
+<main id="main">
+  <!-- Accueil -->
+  <div class="screen active" id="screen-home">
+    <canvas id="home-art" aria-hidden="true"></canvas>
+    <div class="home-box">
+      <h1>Marée basse</h1>
+      <p class="tagline">La mer est partie cette nuit. Elle n’est pas revenue.</p>
+      <div class="home-btns">
+        <button class="pbtn main" id="continue-btn" type="button" hidden>Continuer</button>
+        <button class="pbtn main" id="start-btn" type="button">Nouvelle partie</button>
+        <button class="pbtn" id="home-sound" type="button" aria-pressed="true">Son : oui</button>
+      </div>
+      <div class="install-row" id="install-row" hidden>
+        <button class="install-btn" id="install-btn" type="button">Installer le jeu</button>
+        <button class="install-dismiss" id="install-dismiss" type="button">Plus tard</button>
+        <p class="install-hint" id="install-hint" role="status" hidden></p>
+      </div>
+      <p class="home-foot"><button class="lnk" id="install-link" type="button" hidden>Installer le jeu</button><a class="lnk" href="diag.html">Diagnostic <span id="app-version">v1.0.0</span></a></p>
+    </div>
+  </div>
+
+  <!-- Jeu -->
+  <div class="screen" id="screen-play">
+    <h2 class="sr" id="play-title" tabindex="-1">Port-Ormeau</h2>
+    <nav class="tools" aria-label="Commandes">
+      <button class="tool" id="quit-btn" type="button" aria-label="Quitter (la partie est sauvegardée)"></button>
+      <button class="tool" id="notes-btn" type="button" aria-label="Carnet et indices"></button>
+      <button class="tool" id="reveal-btn" type="button" aria-label="Montrer ce qui est interactif" aria-pressed="false"></button>
+      <div class="cast" id="cast" role="group" aria-label="Personnages"></div>
+    </nav>
+    <div class="stage" id="stage">
+      <canvas id="view"></canvas>
+      <div id="dots"></div>
+      <div id="place" class="place" aria-hidden="true"></div>
+      <div id="hover" class="hover" hidden></div>
+      <div id="speech" class="speech" aria-live="polite" hidden></div>
+      <div id="menu" class="menu" role="menu" hidden></div>
+    </div>
+    <div class="side">
+      <div class="inv" id="inv" aria-label="Sac de Nolwenn"></div>
+      <div class="monde">
+        <button class="tool" id="map-btn" type="button" aria-label="Carte de l'île"></button>
+        <button class="tool" id="tide-btn" type="button" aria-label="Faire monter ou descendre l'eau" hidden></button>
+      </div>
+    </div>
+    <div id="hold" class="hold" hidden></div>
+    <div id="choices" class="choices" hidden></div>
+  </div>
+
+  <!-- Fin -->
+  <div class="screen" id="screen-done">
+    <canvas id="done-art" aria-hidden="true"></canvas>
+    <div class="home-box">
+      <h2 id="done-title">La mer est rentrée</h2>
+      <p class="tagline" id="done-sub"></p>
+      <div class="home-btns">
+        <button class="pbtn main" id="home-btn" type="button">Retour à l'accueil</button>
+        <button class="pbtn" id="again-btn" type="button">Rejouer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="veil" id="map" role="dialog" aria-modal="true" aria-labelledby="map-title" hidden>
+    <div class="chart">
+      <h2 id="map-title" tabindex="-1">L'île d'Ormelune</h2>
+      <div class="sheet" id="sheet"><canvas id="map-art" width="320" height="180" aria-hidden="true"></canvas><div id="pins"></div></div>
+      <button class="pbtn main" id="map-close" type="button">Fermer</button>
+    </div>
+  </div>
+
+  <div class="veil" id="notes" role="dialog" aria-modal="true" aria-labelledby="notes-title" hidden>
+    <div class="paper">
+      <h2 id="notes-title" tabindex="-1">Carnet de Nolwenn</h2>
+      <div id="goals"></div>
+      <div class="paper-foot"><button class="pbtn" id="sound-btn" type="button" aria-pressed="true">Son : oui</button><button class="pbtn main" id="notes-close" type="button">Fermer</button></div>
+    </div>
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="engine/engine.js"></script>
+<script src="game.js"></script>
+<script src="art.js"></script>
+<script src="son.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

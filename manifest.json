@@ -1,0 +1,22 @@
+{
+  "id": "maree-basse",
+  "name": "Marée basse",
+  "short_name": "Marée basse",
+  "description": "Un jeu d'aventure à l'ancienne : la mer s'est retirée et ne revient pas. Trois cloches, trois gardiens, et une jeune fille bien décidée.",
+  "version": "v1.0.0",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "categories": ["games", "entertainment"],
+  "background_color": "#0f4a5a",
+  "theme_color": "#0f4a5a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

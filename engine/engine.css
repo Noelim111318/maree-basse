@@ -1,0 +1,316 @@
+/* pwa-engine — structure commune, sans parti pris visuel.
+ *
+ * Importee en tete de app.css :   @import "engine/engine.css";
+ * Police du systeme, couleurs sobres, clair ou sombre selon l'appareil. Pour un
+ * autre look : redefinis les tokens de :root dans app.css, ou pars d'un theme
+ * tout fait (dossier themes/ de la boite a outils, copie dans theme/ de l'app).
+ *
+ * Forcer un mode : <html data-theme="light"> ou "dark".
+ * color-mix() est suppose disponible (Safari 16.2+, Chrome/Firefox 2023+).
+ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* Focus visible seulement au clavier (pas au clic/tap). */
+:focus:not(:focus-visible) { outline: none; }
+/* Titres d'ecran focalises par le moteur pour les lecteurs d'ecran : pas un bouton. */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, .screen[tabindex="-1"]:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Lien d'evitement : cache jusqu'a recevoir le focus clavier. */
+.skip-link {
+  position: fixed; top: 8px; inset-inline-start: 8px; z-index: 1000;
+  padding: 8px 14px; border-radius: 10px;
+  background: var(--accent); color: var(--on-accent);
+  font-weight: 700; text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.15s ease;
+}
+.skip-link:focus { transform: none; }
+
+/* ---------------------------------------------------------------- Tokens */
+/* :where() = specificite nulle : le :root d'un theme ou de app.css gagne toujours,
+   y compris sur les valeurs du mode sombre. */
+:where(:root) {
+  color-scheme: light;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fond et surfaces */
+  --bg: #F6F7F9;
+  --card: #FFFFFF;
+  --card-border: #DADDE3;
+  --track: #E3E6EB;                 /* barres / jauges vides */
+  --radius: 12px;
+
+  /* Texte */
+  --ink: #1B1D22;
+  --ink-soft: #3F444E;
+  --ink-dim: #5C626E;
+
+  /* Couleurs par ROLE */
+  --accent: #2457C5;                /* action principale */
+  --on-accent: #FFFFFF;             /* texte pose sur --accent */
+  --second: #4A5160;                /* elements secondaires : version, installation */
+  --ok: #1B7F43;
+  --warn: #A86400;
+  --danger: #C62828;
+  --streak: #944200;                /* badge de serie */
+  --focus: var(--accent);
+
+  /* Gabarit */
+  --maxw: 540px;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #15171B; --card: #1F2227; --card-border: #363B44; --track: #363B44;
+    --ink: #EEF0F3; --ink-soft: #CDD2DA; --ink-dim: #A3AAB6;
+    --accent: #8FB4FF; --on-accent: #0E1626; --second: #B4BCCA;
+    --ok: #6FCF97; --warn: #F0B45B; --danger: #FF8A80; --streak: #FFAA70;
+  }
+}
+:where(:root[data-theme="dark"]) {
+  color-scheme: dark;
+  --bg: #15171B; --card: #1F2227; --card-border: #363B44; --track: #363B44;
+  --ink: #EEF0F3; --ink-soft: #CDD2DA; --ink-dim: #A3AAB6;
+  --accent: #8FB4FF; --on-accent: #0E1626; --second: #B4BCCA;
+  --ok: #6FCF97; --warn: #F0B45B; --danger: #FF8A80; --streak: #FFAA70;
+}
+
+/* Teintes derivees (suivent la couleur si tu la surcharges) */
+:where(:root) {
+  --second-tint: color-mix(in srgb, var(--second) 10%, transparent);
+  --second-soft: color-mix(in srgb, var(--second) 16%, transparent);
+  --second-line: color-mix(in srgb, var(--second) 30%, transparent);
+  --second-edge: color-mix(in srgb, var(--second) 55%, transparent);
+  --streak-tint: color-mix(in srgb, var(--streak) 14%, transparent);
+  --streak-line: color-mix(in srgb, var(--streak) 35%, transparent);
+
+  /* Particules de AppEngine.fx.burst() */
+  --burst-1: var(--accent); --burst-2: var(--ok); --burst-3: var(--warn);
+  --burst-4: var(--second); --burst-5: var(--streak);
+  --burst-no-1: var(--danger); --burst-no-2: var(--warn); --burst-no-3: var(--ink-dim);
+
+  /* Noms d'avant la v2, pour les var(--yellow)... encore presents dans une app. */
+  --yellow: var(--accent);  --blue: var(--second);  --green: var(--ok);  --red: var(--danger);
+  --bg-deep: var(--bg);  --bg-grad-top: var(--bg);  --bg-glow: transparent;
+  --purple-light: var(--ink);  --panel-border: var(--card-border);
+  --shadow: rgba(0, 0, 0, 0.18);  --yellow-glow: transparent;
+  --blue-tint: var(--second-tint);  --blue-soft: var(--second-soft);
+  --blue-line: var(--second-line);  --blue-edge: var(--second-edge);
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  min-height: 100dvh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: calc(18px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  color: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* ------------------------------------------------------------- Conteneur */
+.container {
+  position: relative; z-index: 1;
+  width: 100%; max-width: var(--maxw);
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+  padding-bottom: 28px;
+}
+
+/* --------------------------------------------------------------- Entete */
+.header {
+  position: relative;
+  text-align: center;
+  width: 100%;
+  padding-top: 26px;
+}
+.header h1 { font-size: clamp(1.6rem, 5.4vw, 2.2rem); font-weight: 700; line-height: 1.15; }
+.header p { font-size: 1rem; color: var(--ink-soft); margin-top: 6px; }
+
+.version-badge {
+  position: absolute; top: 0; inset-inline-end: 0;
+  display: inline-block;
+  font-size: 0.75rem; color: var(--ink-dim);
+}
+.streak-badge {
+  display: inline-block; margin: 8px auto 0;
+  background: var(--streak-tint); color: var(--streak);
+  border: 1px solid var(--streak-line); border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.875rem; font-weight: 700;
+}
+
+/* ------------------------------------------------ Bandeau d'installation */
+.install-row {
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 10px 14px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--second-line);
+  border-radius: var(--radius);
+  background: var(--second-tint);
+}
+.install-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--second-edge); border-radius: var(--radius);
+  background: var(--second-soft); color: var(--ink);
+  font-weight: 700; font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+.install-btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .install-btn:hover { background: var(--second-line); border-color: var(--second); }
+}
+.install-btn:disabled { opacity: 0.5; cursor: default; }
+.install-dismiss {
+  min-height: 44px; padding: 0 8px;
+  background: none; border: none; color: var(--ink-dim);
+  font-size: 0.875rem;
+  cursor: pointer; text-decoration: underline;
+}
+.install-hint {
+  width: 100%; text-align: center;
+  font-size: 0.875rem; color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------- Ecrans */
+.screen { display: none; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
+.screen.active { display: flex; }
+
+/* Une seule barre de defilement (page entiere). .screen-active est pose par
+   AppEngine.screens.show(). */
+body.screen-active {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+/* -------------------------------------------------- Briques utilitaires */
+.panel, .card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  width: 100%;
+}
+.panel { padding: 20px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px;
+  padding: 12px 16px; border: none; border-radius: var(--radius);
+  font-weight: 700; font-size: 1rem;
+  cursor: pointer; transition: transform 0.12s ease, background 0.12s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn--ghost { background: none; color: var(--ink-dim); }
+/* Deuxieme appui demande (AppEngine.confirmTap / leaveGuard). */
+.is-confirming { color: var(--danger); outline: 2px solid var(--danger); outline-offset: 2px; }
+.btn--primary.is-confirming { background: var(--danger); color: var(--bg); }
+
+
+/* ------------------------------------------- Pied de l'accueil (liens rares) */
+/* Liens peu frequents (reinitialiser, diagnostic), a l'ecart des reglages pour
+   eviter les faux clics. Le bouton « reinitialiser » se style comme .diag-link. */
+.home-footer {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 4px 22px; width: 100%; margin-top: 6px;
+}
+.diag-link {
+  background: none; border: none; padding: 14px 4px;
+  color: var(--ink-dim); font-size: 0.875rem;
+  cursor: pointer; text-decoration: underline;
+}
+
+/* --------------------------------------------------------------- Effets */
+.burst-container {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 999;
+}
+.burst-particle {
+  position: absolute;
+  width: 10px; height: 10px; border-radius: 50%;
+  animation: burst 0.8s ease-out forwards;
+}
+@keyframes burst {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+.shake { animation: shake 0.4s ease; }
+
+/* ------------------------------------------------------------- Semaine */
+.week-title { font-size: 1rem; text-align: center; margin: 16px 0 10px; }
+.week-bars {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 6px; height: 74px; padding: 0 4px; width: 100%;
+}
+.week-col {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  height: 100%; justify-content: flex-end;
+}
+.week-bar {
+  width: 100%; max-width: 26px; min-height: 3px;
+  background: var(--track); border-radius: 3px 3px 0 0;
+  transition: height 0.4s ease;
+}
+.week-lab { font-size: 0.75rem; color: var(--ink-dim); }
+.week-summary { text-align: center; font-size: 0.875rem; color: var(--ink-soft); margin-top: 10px; }
+
+/* ---------------------------------------------------------- Contraste eleve */
+@media (prefers-contrast: more) {
+  :root {
+    --ink-dim: var(--ink-soft);
+    --card-border: var(--ink-soft);
+    --second-line: var(--second);
+    --second-edge: var(--second);
+    --streak-line: var(--streak);
+    --track: color-mix(in srgb, var(--ink-dim) 55%, transparent);
+  }
+  .card, .panel { border-width: 2px; }
+  .btn--ghost { color: var(--ink); }
+}
+
+/* ------------------------------------------------------- Moins d'animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------- Print */
+@media print {
+  body { background: #fff; color: #000; }
+  .burst-container, .install-row, .screen:not(.active) { display: none !important; }
+}
+
+@media (max-width: 420px) {
+  .container { gap: 12px; }
+}
